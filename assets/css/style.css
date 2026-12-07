@@ -337,3 +337,25 @@ section.blk { padding: clamp(80px, 12vw, 160px) 0; position: relative; }
   .brand { top: 50%; font-size: 15vw; }
   .dial { top: 46%; width: min(92vh, 60vw); }
 }
+
+/* Handy-Nachbesserung 07.12.2026 (Masterfile V2.96): Schrift ≥ 14 px, kein Querscroll, Tipp-Flächen ≥ 44 px, scharfe Bilder */
+@media (max-width: 860px), (max-height: 500px) and (orientation: landscape) {
+  .kick, .demo-note, .scrollhint, .call, .dial text, .quiz .q span, .look .cap small, .look .match, .chip span,
+  .sty, .sty small, .days .opt small, .toggle.photo span, .who span, .src, .apply label, .rev small,
+  .ft .fine, .mm .scale, .dialnav button { font-size: 14px; }
+  .kick { letter-spacing: .12em; }
+  .btn { white-space: normal; text-align: center; line-height: 1.25; padding-block: 10px; max-width: 100%; }
+  .hero-cta .btn, .nav .btn { white-space: nowrap; }
+  .toggle input[type=checkbox] { flex: 0 0 44px; width: 44px; height: 32px; margin: 0; }
+  .toggle.photo input { font-size: 16px; min-height: 44px; max-width: 58%; }
+  .kin span { font-size: clamp(44px, 13.5vw, 120px); }
+  .sub-img picture.quer img { aspect-ratio: 3 / 2; max-height: none; object-position: 50% 50%; }
+  .chairwrap picture.quer img { object-position: 30% 60%; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  /* Quer: Text-Kachel oben rechts, Gradnavigation links unten – nichts liegt übereinander */
+  .panel, .panel.r { top: calc(var(--hh) + 8px); transform: none; width: 46vw; max-height: calc(100svh - var(--hh) - 72px); overflow: auto; }
+  .panel.on { transform: none; }
+  .dialnav { right: auto; max-width: 50vw; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .dialnav button { flex: 0 0 auto; }
+}
