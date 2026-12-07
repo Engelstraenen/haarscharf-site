@@ -2,7 +2,7 @@
 """HAARSCHARF – Seiten bauen (index + Unterseiten). python3 build.py"""
 import json, os
 H = os.path.dirname(os.path.abspath(__file__))
-V = '27j'
+V = '7d'
 has = lambda k: os.path.exists(os.path.join(H, 'assets/img', k + '.webp'))
 SEQ = json.load(open(os.path.join(H, 'assets/seq/seq.json'))) if os.path.exists(os.path.join(H, 'assets/seq/seq.json')) else None
 
@@ -10,9 +10,14 @@ NAV = [('Schnitt', 'index.html#grad-90'), ('Looks', 'index.html#looks'), ('Farbe
        ('Karriere', 'index.html#karriere'), ('Bewertungen', 'index.html#bewertungen')]
 
 
+QUER = {'chair', 'beratung', 'farbe-prozess', 'salon', 'ausbildung'}
+
+
 def pic(key, alt, cls='', lazy=True, sizes='100vw', full=False):
     if not has(key): return ''
-    m = f'<source media="(max-width: 860px)" srcset="assets/img/{key}-m.webp">' if has(key + '-m') else ''
+    # Querformat-Fotos (2K-Quelle): Handy bekommt das ganze Bild statt eines zu kleinen Hochkant-Ausschnitts
+    if key in QUER: cls = (cls + ' quer').strip()
+    m = f'<source media="(max-width: 860px)" srcset="assets/img/{key}-m.webp">' if has(key + '-m') and key not in QUER else ''
     return f'<picture class="{cls}">{m}<img src="assets/img/{key}.webp" alt="{alt}" {"loading=lazy" if lazy else "fetchpriority=high"} decoding="async"></picture>'
 
 
@@ -229,7 +234,7 @@ PAGES = {
    '<div class="steps">' + ''.join(f'<div><b>{n}</b><p>{r}</p></div>' for _, n, r, _ in TEAM) + '</div><div class="prose"><h2>Weiterbildung</h2><p>Jeden Monat ein Trainingsabend im Salon, zweimal im Jahr ein Seminar extern – bezahlt.</p></div>', 'Das Team von HAARSCHARF.'),
  'karriere': ('Karriere', 'Karriere', 'Ausbildung.<br>Meisterkurs.<br>4-Tage-Woche.', 'Wir suchen Azubis und Friseur:innen. Was du bekommst – offen und ohne Kleingedrucktes.', 'ausbildung',
    steps([('Ausbildung', '3 Jahre, Trainingsabend jede Woche, eigene Kundschaft ab dem 2. Jahr.'), ('Meisterkurs', 'Wir zahlen den Meisterkurs, du bleibst danach zwei Jahre.'), ('4-Tage-Woche', 'Montag oder Freitag frei, fester Plan vier Wochen im Voraus.'), ('Feste Kundschaft', 'Online-Termine landen direkt in deinem Kalender.')])
-   + '<div class="prose"><h2>Warum das wichtig ist</h2><p>Ende 2025 gab es in Deutschland 80.118 Friseursalons, aber nur 7.497 neue Ausbildungsverträge. In NRW ist die Zahl der Friseur-Azubis seit 2014 um 40,6 % gesunken. Wer jetzt lernt, wird gebraucht.</p><p style="font-size:13px;color:var(--mute)">Quellen: Zentralverband des Deutschen Friseurhandwerks, PM 06/2026; Bezirksregierung Arnsberg. Stand 11/2026.</p></div>'
+   + '<div class="prose"><h2>Warum das wichtig ist</h2><p>Ende 2025 gab es in Deutschland 80.118 Friseursalons, aber nur 7.497 neue Ausbildungsverträge. In NRW ist die Zahl der Friseur-Azubis seit 2014 um 40,6 % gesunken. Wer jetzt lernt, wird gebraucht.</p><p style="font-size:14px;color:var(--mute)">Quellen: Zentralverband des Deutschen Friseurhandwerks, PM 06/2026; Bezirksregierung Arnsberg. Stand 11/2026.</p></div>'
    + '<p><a class="btn" href="index.html#karriere">In 60 Sekunden bewerben</a></p>', 'Ausbildung und Jobs bei HAARSCHARF.'),
 }
 
